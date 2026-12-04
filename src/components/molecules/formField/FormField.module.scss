@@ -1,0 +1,109 @@
+@use "../../../sass/abstracts" as responsive;
+
+// ========================================
+// BASE - MOBILE FIRST
+// ========================================
+
+.field {
+
+    @include responsive.field-layout;
+
+}
+
+
+// ========================================
+// INVALID STATE
+// ========================================
+
+.invalid {
+
+    @include responsive.field-invalid;
+
+    @include responsive.field-high-contrast;
+
+}
+
+
+// ========================================
+// DISABLED STATE
+// ========================================
+
+.disabled {
+
+    @include responsive.field-disabled;
+
+}
+
+
+// ========================================
+// ERROR MESSAGE
+// ========================================
+
+.errorMessage {
+
+    @include responsive.field-error-message;
+
+}
+
+
+// ========================================
+// INPUT WRAPPER
+// ========================================
+
+.inputWrapper {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+}
+
+
+// ========================================
+// INPUT WITH END ADORNMENT
+// ========================================
+
+.hasEndAdornment {
+
+    grid-template-columns:
+        minmax(0, 1fr) auto;
+
+    gap: var(--space-xs);
+
+}
+
+
+// ========================================
+// END ADORNMENT
+// ========================================
+
+.endAdornment {
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    min-width: 0;
+
+}
+
+
+// ========================================
+// RESPONSIVE - SMALL MOBILE
+// ========================================
+
+@include responsive.down("sm") {
+
+    .hasEndAdornment {
+
+        gap: 0.2rem;
+
+    }
+
+}

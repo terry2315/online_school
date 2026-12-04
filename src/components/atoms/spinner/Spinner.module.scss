@@ -1,0 +1,169 @@
+@use "../../../sass/abstracts" as responsive;
+
+// ========================================
+// BASE - MOBILE FIRST
+// ========================================
+
+.spinner {
+
+    display: inline-block;
+
+    position: relative;
+
+    flex-shrink: 0;
+
+    aspect-ratio: 1;
+
+    border-style: solid;
+    border-color: currentColor;
+    border-right-color: transparent;
+
+    border-radius: var(--radius-full);
+
+    animation: spin var(--spinner-animation-duration) linear infinite;
+
+}
+
+
+// ========================================
+// SIZES
+// ========================================
+
+.small {
+
+    width: var(--spinner-size-sm);
+    height: var(--spinner-size-sm);
+
+    border-width: var(--spinner-border-sm);
+
+}
+
+.medium {
+
+    width: var(--spinner-size-md);
+    height: var(--spinner-size-md);
+
+    border-width: var(--spinner-border-md);
+
+}
+
+.large {
+
+    width: var(--spinner-size-lg);
+    height: var(--spinner-size-lg);
+
+    border-width: var(--spinner-border-lg);
+
+}
+
+.extraLarge {
+
+    width: var(--spinner-size-xl);
+    height: var(--spinner-size-xl);
+
+    border-width: var(--spinner-border-lg);
+
+}
+
+
+// ========================================
+// VARIANTS
+// ========================================
+
+.primary {
+
+    color: var(--spinner-primary);
+
+}
+
+.secondary {
+
+    color: var(--spinner-secondary);
+
+}
+
+.light {
+
+    color: var(--spinner-light);
+
+}
+
+.inherit {
+
+    color: inherit;
+
+}
+
+
+// ========================================
+// ACCESSIBILITY
+// SCREEN READER ONLY
+// ========================================
+
+.srOnly {
+
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+    border: 0;
+
+}
+
+
+// ========================================
+// ANIMATION
+// ========================================
+
+@keyframes spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+// ========================================
+// SMALL MOBILE - BELOW 375px
+// ========================================
+
+@include responsive.down("sm") {
+
+    .extraLarge {
+
+        width: var(--spinner-size-lg);
+        height: var(--spinner-size-lg);
+
+    }
+
+}
+
+
+// ========================================
+// ACCESSIBILITY - REDUCED MOTION
+// ========================================
+
+@include responsive.reduced-motion {
+
+    .spinner {
+
+        animation: none;
+
+    }
+
+}

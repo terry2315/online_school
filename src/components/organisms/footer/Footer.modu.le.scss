@@ -1,0 +1,9 @@
+.footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-height: 7rem;
+    border-top: 1px solid var(--text-primary);
+}

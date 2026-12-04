@@ -1,0 +1,144 @@
+@use "../../../sass/abstracts" as responsive;
+
+// ========================================
+// BASE - MOBILE FIRST
+// ========================================
+
+.checkbox {
+
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    width: var(--checkbox-size);
+    height: var(--checkbox-size);
+
+    margin: 0;
+
+    accent-color: var(--checkbox-checked-background);
+
+    cursor: pointer;
+
+    transition:
+        opacity var(--transition-fast) ease,
+        outline-color var(--transition-fast) ease;
+
+
+    // ========================================
+    // FOCUS
+    // ========================================
+
+    &:focus-visible {
+
+        outline: 2px solid var(--color-primary);
+        outline-offset: 3px;
+
+    }
+
+
+    // ========================================
+    // DISABLED
+    // ========================================
+
+    &:disabled {
+
+        opacity: var(--checkbox-disabled-opacity);
+        cursor: not-allowed;
+
+    }
+
+}
+
+
+// ========================================
+// VALIDATION ERROR
+// ========================================
+
+.invalid {
+
+    outline: 1px solid var(--checkbox-error);
+    outline-offset: 2px;
+
+    &:focus-visible {
+
+        outline: 2px solid var(--checkbox-error);
+        outline-offset: 3px;
+
+    }
+
+}
+
+
+// ========================================
+// RESPONSIVE - SMALL MOBILE
+// BELOW 375px
+// ========================================
+
+@include responsive.down("sm") {
+
+    .checkbox {
+
+        width: 1.8rem;
+        height: 1.8rem;
+
+    }
+
+}
+
+
+// ========================================
+// RESPONSIVE - TOUCH DEVICES
+// ========================================
+
+@media (pointer: coarse) {
+
+    .checkbox {
+
+        width: 2rem;
+        height: 2rem;
+
+    }
+
+}
+
+
+// ========================================
+// ACCESSIBILITY - REDUCED MOTION
+// ========================================
+
+@include responsive.reduced-motion {
+
+    .checkbox {
+
+        transition: none;
+
+    }
+
+}
+
+
+// ========================================
+// ACCESSIBILITY - HIGH CONTRAST
+// ========================================
+
+@media (forced-colors: active) {
+
+    .checkbox {
+
+        forced-color-adjust: auto;
+
+        &:focus-visible {
+
+            outline-color: Highlight;
+
+        }
+
+    }
+
+    .invalid {
+
+        outline-color: CanvasText;
+
+    }
+
+}

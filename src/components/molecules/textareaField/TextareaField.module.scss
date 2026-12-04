@@ -1,0 +1,157 @@
+@use "../../../sass/abstracts" as responsive;
+
+// ========================================
+// BASE - MOBILE FIRST
+// ========================================
+
+.field {
+
+    @include responsive.field-layout;
+
+}
+
+
+// ========================================
+// INFORMATION
+// ========================================
+
+.information {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: space-between;
+    align-items: flex-start;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: var(--textarea-field-information-gap);
+
+    > :first-child:not(.counter) {
+
+        flex: 1 1 16rem;
+
+        min-width: 0;
+
+    }
+
+}
+
+
+// ========================================
+// CHARACTER COUNTER
+// ========================================
+
+.counter {
+
+    flex-shrink: 0;
+
+    margin-inline-start: auto;
+
+    font-family: var(--font-primary);
+
+    font-size: var(--textarea-field-counter-font-size);
+
+    font-weight: var(--font-weight-regular);
+
+    line-height: var(--line-height-normal);
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--textarea-field-counter-color);
+
+    white-space: nowrap;
+
+}
+
+
+// ========================================
+// INVALID STATE
+// ========================================
+
+.invalid {
+
+    @include responsive.field-invalid;
+
+    @include responsive.field-high-contrast;
+
+}
+
+
+// ========================================
+// DISABLED STATE
+// ========================================
+
+.disabled {
+
+    @include responsive.field-disabled;
+
+    .counter {
+
+        color: var(--label-disabled);
+
+    }
+
+}
+
+
+// ========================================
+// ERROR MESSAGE
+// ========================================
+
+.errorMessage {
+
+    @include responsive.field-error-message;
+
+}
+
+
+// ========================================
+// RESPONSIVE - SMALL MOBILE
+// ========================================
+
+@include responsive.down("sm") {
+
+    .information {
+
+        flex-direction: column;
+
+        gap: var(--space-xs);
+
+        > :first-child:not(.counter) {
+
+            flex: initial;
+
+        }
+
+    }
+
+    .counter {
+
+        align-self: flex-end;
+
+    }
+
+}
+
+
+// ========================================
+// ACCESSIBILITY - HIGH CONTRAST
+// ========================================
+
+@media (forced-colors: active) {
+
+    .counter {
+
+        color: CanvasText;
+
+    }
+
+    .disabled .counter {
+
+        color: GrayText;
+
+    }
+
+}

@@ -1,0 +1,99 @@
+@use "sass:map";
+@use "./breakpoints" as bp;
+
+
+// ========================================
+// MINIMUM WIDTH - MOBILE FIRST
+// ========================================
+
+@mixin up($breakpoint) {
+
+    @if map.has-key(bp.$breakpoints, $breakpoint) {
+
+        @media (min-width: map.get(bp.$breakpoints, $breakpoint)) {
+            @content;
+        }
+
+    }
+
+    @else {
+
+        @error "Invalid breakpoint: #{$breakpoint}";
+
+    }
+}
+
+
+// ========================================
+// BELOW BREAKPOINT
+// ========================================
+
+@mixin down($breakpoint) {
+
+    @if map.has-key(bp.$breakpoints, $breakpoint) {
+
+        @media (width < map.get(bp.$breakpoints, $breakpoint)) {
+            @content;
+        }
+
+    }
+
+    @else {
+
+        @error "Invalid breakpoint: #{$breakpoint}";
+
+    }
+}
+
+
+// ========================================
+// BETWEEN TWO BREAKPOINTS
+// ========================================
+
+@mixin between($min, $max) {
+
+    @if map.has-key(bp.$breakpoints, $min) and map.has-key(bp.$breakpoints, $max) {
+
+        $min-width: map.get(bp.$breakpoints, $min);
+        $max-width: map.get(bp.$breakpoints, $max);
+
+        @if $min-width >=$max-width {
+            @error "Minimum breakpoint must be smaller than maximum";
+        }
+
+        @media ($min-width <=width < $max-width) {
+            @content;
+        }
+
+    }
+
+    @else {
+
+        @error "Invalid breakpoint range: #{$min} - #{$max}";
+
+    }
+}
+
+
+// ========================================
+// REDUCED MOTION
+// ========================================
+
+@mixin reduced-motion {
+
+    @media (prefers-reduced-motion: reduce) {
+        @content;
+    }
+}
+
+
+// ========================================
+// HOVER CAPABILITY
+// ========================================
+
+@mixin hover {
+
+    @media (hover: hover) and (pointer: fine) {
+        @content;
+    }
+}

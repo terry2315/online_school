@@ -1,0 +1,230 @@
+@use "../../../sass/abstracts" as responsive;
+
+// ========================================
+// BASE - MOBILE FIRST
+// ========================================
+
+.textarea {
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    min-height: var(--textarea-min-height);
+
+    padding: var(--space-sm) var(--space-md);
+
+    font-family: var(--font-primary);
+    font-size: var(--textarea-font-size);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-normal);
+
+    color: var(--textarea-text);
+    background-color: var(--textarea-background);
+
+    border: 1px solid var(--textarea-border);
+    border-radius: var(--textarea-radius);
+
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+
+    color-scheme: dark;
+
+    transition:
+        border-color var(--transition-fast) ease,
+        background-color var(--transition-fast) ease,
+        outline-color var(--transition-fast) ease;
+
+
+    // ========================================
+    // PLACEHOLDER
+    // ========================================
+
+    &::placeholder {
+
+        color: var(--textarea-placeholder);
+        opacity: 1;
+
+    }
+
+
+    // ========================================
+    // FOCUS
+    // ========================================
+
+    &:focus-visible {
+
+        outline: 2px solid var(--textarea-focus);
+        outline-offset: 2px;
+
+        border-color: var(--textarea-focus);
+
+    }
+
+
+    // ========================================
+    // DISABLED
+    // ========================================
+
+    &:disabled {
+
+        opacity: var(--textarea-disabled-opacity);
+        cursor: not-allowed;
+
+    }
+
+
+    // ========================================
+    // READ ONLY
+    // ========================================
+
+    &:read-only {
+
+        cursor: default;
+
+    }
+
+
+    // ========================================
+    // HOVER
+    // ========================================
+
+    @include responsive.hover {
+
+        &:hover:not(:disabled):not(:focus) {
+
+            border-color: var(--textarea-focus);
+
+        }
+
+    }
+
+}
+
+
+// ========================================
+// RESIZE VARIANTS
+// ========================================
+
+.resizeNone {
+
+    resize: none;
+
+}
+
+.resizeVertical {
+
+    resize: vertical;
+
+}
+
+
+// ========================================
+// VALIDATION ERROR
+// ========================================
+
+.invalid {
+
+    border-color: var(--textarea-error);
+
+    &:focus-visible {
+
+        outline-color: var(--textarea-error);
+        border-color: var(--textarea-error);
+
+    }
+
+    @include responsive.hover {
+
+        &:hover:not(:disabled) {
+
+            border-color: var(--textarea-error);
+
+        }
+
+    }
+
+}
+
+
+// ========================================
+// RESPONSIVE - SMALL MOBILE
+// BELOW 375px
+// ========================================
+
+@include responsive.down("sm") {
+
+    .textarea {
+
+        padding-inline: var(--space-sm);
+
+    }
+
+}
+
+
+// ========================================
+// RESPONSIVE - TOUCH DEVICES
+// ========================================
+
+@media (pointer: coarse) {
+
+    .textarea {
+
+        font-size: max(16px,
+                var(--textarea-font-size));
+
+    }
+
+}
+
+
+// ========================================
+// ACCESSIBILITY - REDUCED MOTION
+// ========================================
+
+@include responsive.reduced-motion {
+
+    .textarea {
+
+        transition: none;
+
+    }
+
+}
+
+
+// ========================================
+// ACCESSIBILITY - HIGH CONTRAST
+// ========================================
+
+@media (forced-colors: active) {
+
+    .textarea {
+
+        border-color: CanvasText;
+
+        &:focus-visible {
+
+            outline-color: Highlight;
+
+        }
+
+        &:disabled {
+
+            color: GrayText;
+            border-color: GrayText;
+
+        }
+
+    }
+
+    .invalid {
+
+        outline: 1px dashed CanvasText;
+
+    }
+
+}

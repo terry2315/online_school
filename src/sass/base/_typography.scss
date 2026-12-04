@@ -1,0 +1,115 @@
+@use "../abstracts" as responsive;
+
+// ========================================
+// BASE TYPOGRAPHY
+// ========================================
+
+body {
+    font-family: var(--font-primary);
+    font-size: var(--font-base);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-normal);
+    color: var(--text-primary);
+}
+
+// ========================================
+// HEADINGS
+// ========================================
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    overflow-wrap: break-word;
+}
+
+h1 {
+    font-size: var(--font-3xl);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+h2 {
+    font-size: var(--font-2xl);
+}
+
+h3 {
+    font-size: var(--font-xl);
+}
+
+h4 {
+    font-size: var(--font-lg);
+}
+
+h5 {
+    font-size: var(--font-base);
+}
+
+h6 {
+    font-size: var(--font-sm);
+}
+
+// ========================================
+// TEXT
+// ========================================
+
+p {
+    font-size: var(--font-base);
+    line-height: var(--line-height-relaxed);
+}
+
+small {
+    font-size: var(--font-xs);
+}
+
+strong,
+b {
+    font-weight: var(--font-weight-bold);
+}
+
+// ========================================
+// FORM ELEMENTS
+// ========================================
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+label {
+    font-size: var(--font-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+// ========================================
+// RESPONSIVE - SMALL MOBILE
+// ========================================
+
+@include responsive.down("sm") {
+
+    h1,
+    h2,
+    h3 {
+        line-height: 1.3;
+    }
+
+}
+
+// ========================================
+// RESPONSIVE - LARGE DESKTOP
+// ========================================
+
+@include responsive.up("4xl") {
+
+    p {
+        line-height: 1.8;
+    }
+
+}

@@ -1,0 +1,227 @@
+@use "../../../sass/abstracts" as responsive;
+
+// ========================================
+// BASE - MOBILE FIRST
+// ========================================
+
+.select {
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    min-height: var(--select-height);
+
+    padding: var(--space-sm) var(--space-md);
+
+    font-family: var(--font-primary);
+    font-size: var(--select-font-size);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-normal);
+
+    color: var(--select-text);
+    background-color: var(--select-background);
+
+    border: 1px solid var(--select-border);
+    border-radius: var(--select-radius);
+
+    color-scheme: dark;
+
+    cursor: pointer;
+
+    transition:
+        border-color var(--transition-fast) ease,
+        background-color var(--transition-fast) ease,
+        outline-color var(--transition-fast) ease;
+
+
+    // ========================================
+    // FOCUS
+    // ========================================
+
+    &:focus-visible {
+
+        outline: 2px solid var(--select-focus);
+        outline-offset: 2px;
+
+        border-color: var(--select-focus);
+
+    }
+
+
+    // ========================================
+    // DISABLED
+    // ========================================
+
+    &:disabled {
+
+        opacity: var(--select-disabled-opacity);
+        cursor: not-allowed;
+
+    }
+
+
+    // ========================================
+    // HOVER
+    // ========================================
+
+    @include responsive.hover {
+
+        &:hover:not(:disabled):not(:focus) {
+
+            border-color: var(--select-focus);
+
+        }
+
+    }
+
+
+    // ========================================
+    // PLACEHOLDER
+    // ========================================
+
+    &:has(option[value=""]:checked) {
+
+        color: var(--select-placeholder);
+
+    }
+
+
+    // ========================================
+    // OPTIONS
+    // ========================================
+
+    option,
+    optgroup {
+
+        color: var(--select-text);
+        background-color: var(--select-background);
+
+    }
+
+
+    // ========================================
+    // MULTIPLE SELECT
+    // ========================================
+
+    &[multiple] {
+
+        min-height: 12rem;
+
+        padding: var(--space-sm);
+
+    }
+
+}
+
+
+// ========================================
+// VALIDATION ERROR
+// ========================================
+
+.invalid {
+
+    border-color: var(--select-error);
+
+    &:focus-visible {
+
+        outline-color: var(--select-error);
+        border-color: var(--select-error);
+
+    }
+
+    @include responsive.hover {
+
+        &:hover:not(:disabled) {
+
+            border-color: var(--select-error);
+
+        }
+
+    }
+
+}
+
+
+// ========================================
+// RESPONSIVE - SMALL MOBILE
+// BELOW 375px
+// ========================================
+
+@include responsive.down("sm") {
+
+    .select {
+
+        padding-inline: var(--space-sm);
+
+    }
+
+}
+
+
+// ========================================
+// RESPONSIVE - TOUCH DEVICES
+// ========================================
+
+@media (pointer: coarse) {
+
+    .select {
+
+        min-height: 4.8rem;
+
+        font-size: max(16px, var(--select-font-size));
+
+    }
+
+}
+
+
+// ========================================
+// ACCESSIBILITY - REDUCED MOTION
+// ========================================
+
+@include responsive.reduced-motion {
+
+    .select {
+
+        transition: none;
+
+    }
+
+}
+
+
+// ========================================
+// ACCESSIBILITY - HIGH CONTRAST
+// ========================================
+
+@media (forced-colors: active) {
+
+    .select {
+
+        border-color: ButtonText;
+
+        &:focus-visible {
+
+            outline-color: Highlight;
+
+        }
+
+        &:disabled {
+
+            color: GrayText;
+            border-color: GrayText;
+
+        }
+
+    }
+
+    .invalid {
+
+        outline: 1px dashed CanvasText;
+
+    }
+
+}

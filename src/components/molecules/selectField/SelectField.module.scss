@@ -1,0 +1,46 @@
+@use "../../../sass/abstracts" as responsive;
+
+// ========================================
+// BASE - MOBILE FIRST
+// ========================================
+
+.field {
+
+    @include responsive.field-layout;
+
+}
+
+
+// ========================================
+// INVALID STATE
+// ========================================
+
+.invalid {
+
+    @include responsive.field-invalid;
+
+    @include responsive.field-high-contrast;
+
+}
+
+
+// ========================================
+// DISABLED STATE
+// ========================================
+
+.disabled {
+
+    @include responsive.field-disabled;
+
+}
+
+
+// ========================================
+// ERROR MESSAGE
+// ========================================
+
+.errorMessage {
+
+    @include responsive.field-error-message;
+
+}

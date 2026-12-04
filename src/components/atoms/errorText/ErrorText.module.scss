@@ -1,0 +1,47 @@
+@use "../../../sass/abstracts" as responsive;
+
+// ========================================
+// BASE - MOBILE FIRST
+// ========================================
+
+.error {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    font-family: var(--font-primary);
+    font-size: var(--error-text-font-size);
+    font-weight: var(--error-text-font-weight);
+    line-height: var(--error-text-line-height);
+
+    color: var(--error-text-color);
+
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+// ========================================
+// SMALL MOBILE - BELOW 375px
+// ========================================
+
+@include responsive.down("sm") {
+
+    .error {
+        line-height: var(--line-height-relaxed);
+    }
+
+}
+
+// ========================================
+// LARGE DESKTOP - 1920px +
+// ========================================
+
+@include responsive.up("4xl") {
+
+    .error {
+        max-width: 80ch;
+    }
+
+}

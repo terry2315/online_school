@@ -1,0 +1,226 @@
+@use "../../../sass/abstracts" as responsive;
+
+// ========================================
+// BASE - MOBILE FIRST
+// ========================================
+
+.field {
+
+    @include responsive.field-base;
+
+    gap: var(--checkbox-field-gap);
+
+}
+
+
+// ========================================
+// CHECKBOX CONTROL
+// ========================================
+
+.field .control {
+
+    display: grid;
+
+    grid-template-columns:
+        auto minmax(0, 1fr);
+
+    align-items: center;
+
+    width: 100%;
+    max-width: 100%;
+
+    min-height: var(--checkbox-field-min-height);
+
+    gap: var(--checkbox-field-control-gap);
+
+    cursor: pointer;
+
+}
+
+
+// ========================================
+// LABEL TEXT
+// ========================================
+
+.labelText {
+
+    min-width: 0;
+
+    font-family: var(--font-primary);
+
+    font-size: var(--checkbox-field-font-size);
+
+    font-weight: var(--font-weight-regular);
+
+    line-height: var(--line-height-normal);
+
+    color: var(--checkbox-field-text);
+
+    overflow-wrap: anywhere;
+
+}
+
+
+// ========================================
+// REQUIRED INDICATOR
+// ========================================
+
+.required {
+
+    color: var(--checkbox-field-error);
+
+    font-weight: var(--font-weight-bold);
+
+}
+
+
+// ========================================
+// HELPER MESSAGE
+// ========================================
+
+.helperMessage {
+
+    padding-inline-start:
+        var(--checkbox-field-message-indent);
+
+}
+
+
+// ========================================
+// ERROR MESSAGE
+// ========================================
+
+.errorMessage {
+
+    padding-inline-start:
+        var(--checkbox-field-message-indent);
+
+    @include responsive.field-error-message;
+
+}
+
+
+// ========================================
+// INVALID STATE
+// ========================================
+
+.invalid {
+
+    .labelText {
+
+        color: var(--checkbox-field-error);
+
+    }
+
+}
+
+
+// ========================================
+// DISABLED STATE
+// ========================================
+
+.disabled {
+
+    @include responsive.field-disabled;
+
+    .control {
+
+        cursor: not-allowed;
+
+    }
+
+    .labelText {
+
+        color: var(--checkbox-field-disabled);
+
+    }
+
+}
+
+
+// ========================================
+// RESPONSIVE - SMALL MOBILE
+// ========================================
+
+@include responsive.down("sm") {
+
+    .field {
+
+        --checkbox-field-control-gap: var(--space-sm);
+
+        gap: var(--space-xs);
+
+    }
+
+    .labelText {
+
+        line-height: var(--line-height-relaxed);
+
+    }
+
+}
+
+
+// ========================================
+// RESPONSIVE - TOUCH DEVICES
+// ========================================
+
+@media (pointer: coarse) {
+
+    .field {
+
+        --checkbox-size: 2rem;
+
+    }
+
+    .field .control {
+
+        min-height: 44px;
+
+    }
+
+}
+
+
+// ========================================
+// ACCESSIBILITY - REDUCED MOTION
+// ========================================
+
+@include responsive.reduced-motion {
+
+    .control {
+
+        transition: none;
+
+    }
+
+}
+
+
+// ========================================
+// ACCESSIBILITY - HIGH CONTRAST
+// ========================================
+
+@media (forced-colors: active) {
+
+    .invalid {
+
+        .labelText {
+
+            color: CanvasText;
+
+        }
+
+    }
+
+    .disabled {
+
+        .labelText {
+
+            color: GrayText;
+
+        }
+
+    }
+
+}

@@ -1,0 +1,443 @@
+@use "../abstracts/" as responsive;
+
+:root {
+
+    // ========================================
+    // GENERAL
+    // ========================================
+
+    --text-primary: #f5f5f5;
+    --background: #000000;
+
+
+    // ========================================
+    // PRIMARY
+    // ========================================
+
+    --color-primary: #ff6327;
+    --color-primary-hover: #e8531c;
+
+
+    // ========================================
+    // SECONDARY
+    // ========================================
+
+    --color-secondary: #171719;
+    --color-secondary-hover: #272729;
+
+
+    // ========================================
+    // DANGER
+    // ========================================
+
+    --color-danger: #dc2626;
+    --color-danger-hover: #b91c1c;
+
+
+    // ========================================
+    // BUTTON
+    // ========================================
+
+    --button-primary-text: #0d0e10;
+
+
+    // ========================================
+    // VALIDATIONS
+    // ========================================
+
+    --color-error: #f87171;
+
+
+    // ========================================
+    // INPUT
+    // ========================================
+
+    --input-text: #f5f5f5;
+    --input-background: #0d0e10;
+    --input-border: #353537;
+    --input-placeholder: #929296;
+
+
+    // ========================================
+    // BORDER RADIUS
+    // ========================================
+
+    --radius-xs: 0.4rem;
+    --radius-sm: 0.6rem;
+    --radius-md: 0.8rem;
+    --radius-lg: 1.2rem;
+    --radius-xl: 1.6rem;
+    --radius-full: 9999px;
+
+
+    // ========================================
+    // SPACING SYSTEM
+    // ========================================
+
+    --space-xs: 0.4rem;
+    --space-sm: 0.8rem;
+    --space-md: 1.6rem;
+    --space-lg: 2.4rem;
+    --space-xl: 3.2rem;
+    --space-2xl: 4.8rem;
+    --space-3xl: 6.4rem;
+
+
+    // ========================================
+    // FLUID TYPOGRAPHY
+    // ========================================
+
+    --font-xs: clamp(1.2rem, 1.1rem + 0.2vw, 1.4rem);
+
+    --font-sm: clamp(1.4rem, 1.3rem + 0.2vw, 1.6rem);
+
+    --font-base: clamp(1.6rem, 1.5rem + 0.25vw, 1.8rem);
+
+    --font-lg: clamp(1.8rem, 1.6rem + 0.4vw, 2.2rem);
+
+    --font-xl: clamp(2rem, 1.8rem + 0.6vw, 2.8rem);
+
+    --font-2xl: clamp(2.4rem, 2rem + 1vw, 3.6rem);
+
+    --font-3xl: clamp(3.2rem, 2.4rem + 2vw, 5.6rem);
+
+    // ========================================
+    // FONT FAMILY
+    // ========================================
+
+    --font-primary: 'Inter Variable', sans-serif;
+    --font-heading: 'Poppins', sans-serif;
+
+    // ========================================
+    // FONT WEIGHT
+    // ========================================
+
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    // ========================================
+    // LINE HEIGHT
+    // ========================================
+
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.75;
+
+    // ========================================
+    // LETTER SPACING
+    // ========================================
+
+    --letter-spacing-tight: -0.025em;
+    --letter-spacing-normal: 0;
+    --letter-spacing-wide: 0.025em;
+
+
+    // ========================================
+    // FLUID SPACING
+    // ========================================
+
+    --container-padding: clamp(1.6rem, 3vw, 6.4rem);
+
+    --section-padding: clamp(3.2rem, 5vw, 9.6rem);
+
+    --component-gap: clamp(0.8rem, 1.5vw, 2.4rem);
+
+    // ========================================
+    // ERROR TEXT
+    // ========================================
+
+    --error-text-color: var(--color-error);
+    --error-text-font-size: var(--font-xs);
+    --error-text-font-weight: var(--font-weight-regular);
+    --error-text-line-height: var(--line-height-normal);
+
+
+    // ========================================
+    // FORM DIMENSIONS
+    // ========================================
+
+    --input-height: 4.8rem;
+
+    --button-height-sm: 4.4rem;
+    --button-height-md: 4.8rem;
+    --button-height-lg: 5.2rem;
+
+    --form-max-width: 48rem;
+
+    // ========================================
+    // LABEL
+    // ========================================
+
+    --label-text: var(--text-primary);
+    --label-required: var(--color-error);
+    --label-disabled: #929296;
+
+    --label-font-size: var(--font-sm);
+    --label-font-weight: var(--font-weight-medium);
+
+    // ========================================
+    // HELPER TEXT
+    // ========================================
+
+    --helper-text-color: #a1a1aa;
+    --helper-text-disabled: #71717a;
+
+    --helper-text-font-size: var(--font-xs);
+    --helper-text-font-weight: var(--font-weight-regular);
+    --helper-text-line-height: var(--line-height-normal);
+
+    // ========================================
+    // SPINNER COLORS
+    // ========================================
+
+    --spinner-primary: var(--color-primary);
+    --spinner-secondary: #929296;
+    --spinner-light: var(--text-primary);
+
+
+    // ========================================
+    // SPINNER SIZES
+    // ========================================
+
+    --spinner-size-sm: 1.6rem;
+
+    --spinner-size-md: clamp(2.4rem, 2vw, 2.8rem);
+
+    --spinner-size-lg: clamp(3.2rem, 3vw, 4rem);
+
+    --spinner-size-xl: clamp(4rem, 4vw, 5.6rem);
+
+
+    // ========================================
+    // SPINNER BORDER
+    // ========================================
+
+    --spinner-border-sm: 0.2rem;
+    --spinner-border-md: 0.3rem;
+    --spinner-border-lg: 0.4rem;
+
+
+    // ========================================
+    // SPINNER ANIMATION
+    // ========================================
+
+    --spinner-animation-duration: 750ms;
+
+    // ========================================
+    // CHECKBOX COLORS
+    // ========================================
+
+    --checkbox-background: var(--input-background);
+    --checkbox-border: var(--input-border);
+
+    --checkbox-checked-background: var(--color-primary);
+    --checkbox-checked-border: var(--color-primary);
+
+    --checkbox-indicator: var(--button-primary-text);
+    --checkbox-error: var(--color-error);
+
+
+    // ========================================
+    // CHECKBOX DIMENSIONS
+    // ========================================
+
+    --checkbox-size: clamp(1.8rem, 2vw, 2rem);
+    --checkbox-radius: var(--radius-xs);
+    --checkbox-border-width: 1px;
+
+
+    // ========================================
+    // CHECKBOX STATES
+    // ========================================
+
+    --checkbox-disabled-opacity: 0.5;
+
+    // ========================================
+    // SELECT COLORS
+    // ========================================
+
+    --select-text: var(--input-text);
+    --select-background: var(--input-background);
+    --select-border: var(--input-border);
+    --select-placeholder: var(--input-placeholder);
+
+    --select-focus: var(--color-primary);
+    --select-error: var(--color-error);
+
+    // ========================================
+    // SELECT DIMENSIONS
+    // ========================================
+
+    --select-height: var(--input-height);
+    --select-radius: var(--radius-sm);
+    --select-font-size: var(--font-base);
+
+    // ========================================
+    // SELECT STATES
+    // ========================================
+
+    --select-disabled-opacity: 0.5;
+
+    // ========================================
+    // TEXTAREA COLORS
+    // ========================================
+
+    --textarea-text: var(--input-text);
+    --textarea-background: var(--input-background);
+    --textarea-border: var(--input-border);
+    --textarea-placeholder: var(--input-placeholder);
+
+    --textarea-focus: var(--color-primary);
+    --textarea-error: var(--color-error);
+
+
+    // ========================================
+    // TEXTAREA DIMENSIONS
+    // ========================================
+
+    --textarea-min-height: 12rem;
+
+    --textarea-radius: var(--radius-sm);
+    --textarea-font-size: var(--font-base);
+
+
+    // ========================================
+    // TEXTAREA STATES
+    // ========================================
+
+    --textarea-disabled-opacity: 0.5;
+
+    //-*-*-*-*-*-*-*MOLECULES-*-*-*-*-*-*-*
+
+    // ========================================
+    // FORM FIELD
+    // ========================================
+
+    --form-field-gap: var(--space-sm);
+
+    --form-field-gap-sm: var(--space-xs);
+
+    --form-field-disabled-opacity: 0.5;
+
+    --form-field-width: 100%;
+
+    // ========================================
+    // PASSWORD FIELD
+    // ========================================
+
+    --password-toggle-text: var(--input-placeholder);
+    --password-toggle-hover: var(--color-primary);
+
+    --password-toggle-font-size: var(--font-xs);
+
+    --password-toggle-min-width: 7.2rem;
+    --password-toggle-min-height: var(--input-height);
+
+    // ========================================
+    // CHECKBOX FIELD
+    // ========================================
+
+    --checkbox-field-gap: var(--space-sm);
+
+    --checkbox-field-control-gap: var(--space-md);
+
+    --checkbox-field-min-height: 4.4rem;
+
+    --checkbox-field-font-size: var(--font-sm);
+
+    --checkbox-field-text: var(--text-primary);
+
+    --checkbox-field-error: var(--color-error);
+
+    --checkbox-field-disabled: var(--label-disabled);
+
+    --checkbox-field-message-indent:
+        calc(var(--checkbox-size) + var(--checkbox-field-control-gap));
+
+    // ========================================
+    // TEXTAREA FIELD
+    // ========================================
+
+    --textarea-field-counter-color:
+        var(--helper-text-color);
+
+    --textarea-field-counter-font-size:
+        var(--font-xs);
+
+    --textarea-field-information-gap:
+        var(--space-sm);
+
+
+    // ========================================
+    // CONTAINER DIMENSIONS
+    // ========================================
+
+    --container-sm: 64rem;
+    --container-md: 96rem;
+    --container-lg: 120rem;
+    --container-xl: 144rem;
+    --container-2xl: 160rem;
+
+    --container-max-width: var(--container-xl);
+
+
+    // ========================================
+    // LAYOUT
+    // ========================================
+
+    --header-height: 6.4rem;
+    --sidebar-width: 26rem;
+
+
+    // ========================================
+    // ANIMATIONS
+    // ========================================
+
+    --transition-fast: 150ms;
+    --transition-normal: 250ms;
+    --transition-slow: 400ms;
+
+}
+
+
+// ========================================
+// TABLETS - 768px +
+// ========================================
+
+@include responsive.up("lg") {
+
+    :root {
+        --header-height: 7.2rem;
+    }
+
+}
+
+
+// ========================================
+// LARGE DESKTOP - 1920px +
+// ========================================
+
+@include responsive.up("4xl") {
+
+    :root {
+        --container-max-width: var(--container-2xl);
+        --sidebar-width: 28rem;
+    }
+
+}
+
+
+// ========================================
+// QHD AND 4K - 2560px +
+// ========================================
+
+@include responsive.up("5xl") {
+
+    :root {
+        --sidebar-width: 30rem;
+    }
+
+}

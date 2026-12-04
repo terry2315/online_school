@@ -1,0 +1,129 @@
+@use "../sass/abstracts" as responsive;
+
+// ========================================
+// LAYOUT
+// ========================================
+
+.layout {
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding: var(--container-padding);
+
+    background-color: var(--background);
+
+}
+
+
+// ========================================
+// FORM
+// ========================================
+
+.form-test {
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 56rem;
+
+    gap: var(--space-lg);
+
+    padding: var(--space-lg);
+
+    background-color: var(--color-secondary);
+
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-lg);
+
+}
+
+
+// ========================================
+// FORM ROW - MOBILE FIRST
+// ========================================
+
+.form-row {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: var(--space-md);
+
+}
+
+
+// ========================================
+// SMALL MOBILE - BELOW 375px
+// ========================================
+
+@include responsive.down("sm") {
+
+    .form-test {
+
+        padding: var(--space-md);
+
+        gap: var(--space-md);
+
+    }
+
+}
+
+
+// ========================================
+// LARGE MOBILE - 576px +
+// ========================================
+
+@include responsive.up("md") {
+
+    .form-row {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+// ========================================
+// TABLETS - 768px +
+// ========================================
+
+@include responsive.up("lg") {
+
+    .layout {
+
+        padding-block: var(--space-3xl);
+
+    }
+
+    .form-test {
+
+        padding: var(--space-xl);
+
+    }
+
+}
+
+
+// ========================================
+// LARGE DESKTOP - 1920px +
+// ========================================
+
+@include responsive.up("4xl") {
+
+    .layout {
+
+        padding-block: var(--section-padding);
+
+    }
+
+}
