@@ -1,46 +1,505 @@
+@use "../../../sass/abstracts" as responsive;
+
+// ========================================
+// INPUT - BASE
+// ========================================
+
 .input {
+
+    // Layout
+
+    display: block;
+
     width: 100%;
-    min-height: 4.8rem;
-    padding: 1.2rem 1.6rem;
-    
-    font: inherit;
-    
+    min-width: 0;
+    max-width: 100%;
+
+    min-height: var(--input-height);
+
+    box-sizing: border-box;
+
+    padding-block: var(--space-sm);
+    padding-inline: var(--space-md);
+
+
+    // Typography
+
+    font-family: var(--font-primary);
+
+    font-size: var(--input-font-size);
+
+    font-weight: var(--font-weight-regular);
+
+    line-height: var(--line-height-normal);
+
+
+    // Colors
+
     color: var(--input-text);
+
+    background-color: var(--input-background);
+
+    caret-color: var(--input-text);
+
     color-scheme: dark;
-    background-color: var((--input-background));
+
+
+    // Border
 
     border: 1px solid var(--input-border);
 
-    transition: border-color 0.2s ease;
+    border-radius: var(--input-radius);
 
-    &:focus-visible {
-        outline: 2x solid var(--color-primary);
-        outline-offset: 2px;
-    }
+    outline: none;
+
+
+    // Interaction
+
+    cursor: text;
+
+    transition:
+        background-color var(--transition-fast) ease,
+        border-color var(--transition-fast) ease,
+        box-shadow var(--transition-fast) ease,
+        color var(--transition-fast) ease;
+
+
+    // ========================================
+    // PLACEHOLDER
+    // ========================================
 
     &::placeholder {
+
         color: var(--input-placeholder);
+
+        opacity: 1;
+
     }
+
+
+    // ========================================
+    // HOVER
+    // ========================================
+
+    @include responsive.hover {
+
+        &:hover:not(:disabled):not([readonly]):not(:focus) {
+
+            border-color: var(--input-border-hover);
+
+        }
+
+    }
+
+
+    // ========================================
+    // FOCUS
+    // ========================================
+
+    &:focus {
+
+        border-color: var(--input-border-focus);
+
+    }
+
+
+    &:focus-visible {
+
+        outline: 2px solid var(--input-border-focus);
+
+        outline-offset: 2px;
+
+    }
+
+
+    // ========================================
+    // READONLY
+    // ========================================
+
+    &[readonly] {
+
+        background-color: var(--input-background-readonly);
+
+        cursor: default;
+
+    }
+
+
+    // ========================================
+    // DISABLED
+    // ========================================
+
+    &:disabled {
+
+        color: var(--input-text-disabled);
+
+        background-color: var(--input-background-disabled);
+
+        border-color: var(--input-border-disabled);
+
+        cursor: not-allowed;
+
+        opacity: 1;
+
+
+        &::placeholder {
+
+            color: var(--input-placeholder-disabled);
+
+        }
+
+    }
+
+
+    // ========================================
+    // TEXT SELECTION
+    // ========================================
+
+    &::selection {
+
+        color: var(--background);
+
+        background-color: var(--color-primary);
+
+    }
+
+
+    // ========================================
+    // BROWSER AUTOFILL
+    // ========================================
+
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill:active {
+
+        -webkit-text-fill-color: var(--input-text);
+
+        -webkit-box-shadow:
+            0 0 0 1000px var(--input-background) inset;
+
+        caret-color: var(--input-text);
+
+    }
+
+
+    // ========================================
+    // PASSWORD INPUT
+    // ========================================
+
+    &[type="password"] {
+
+        letter-spacing: 0.1em;
+
+
+        &::placeholder {
+
+            letter-spacing: var(--letter-spacing-normal);
+
+        }
+
+    }
+
+
+    // ========================================
+    // DATE INPUT
+    // ========================================
+
+    &[type="date"] {
+
+        // Calendar indicator
+
+        &::-webkit-calendar-picker-indicator {
+
+            cursor: pointer;
+
+            opacity: 0.8;
+
+            flex-shrink: 0;
+
+        }
+
+
+        // Calendar hover
+
+        @include responsive.hover {
+
+            &:not(:disabled):not([readonly])::-webkit-calendar-picker-indicator:hover {
+
+                opacity: 1;
+
+            }
+
+        }
+
+
+        // Calendar readonly
+
+        &[readonly]::-webkit-calendar-picker-indicator {
+
+            cursor: default;
+
+        }
+
+
+        // Calendar disabled
+
+        &:disabled::-webkit-calendar-picker-indicator {
+
+            cursor: not-allowed;
+
+            opacity: 0.4;
+
+        }
+
+
+        // Internal date editor
+
+        &::-webkit-datetime-edit {
+
+            min-width: 0;
+
+            padding: 0;
+
+        }
+
+
+        &::-webkit-datetime-edit-fields-wrapper {
+
+            padding: 0;
+
+        }
+
+    }
+
+
+    // ========================================
+    // NUMBER INPUT
+    // ========================================
+
+    &[type="number"] {
+
+        font-variant-numeric: tabular-nums;
+
+    }
+
+
+    // ========================================
+    // SEARCH INPUT
+    // ========================================
+
+    &[type="search"] {
+
+        &::-webkit-search-cancel-button {
+
+            cursor: pointer;
+
+        }
+
+
+        &:disabled::-webkit-search-cancel-button {
+
+            cursor: not-allowed;
+
+        }
+
+    }
+
 }
 
-.invalid {
-    border-color: var(--color-error);
+
+// ========================================
+// INVALID STATE
+// ========================================
+
+.input.invalid,
+.input[aria-invalid="true"] {
+
+    border-color: var(--input-border-error);
+
+
+    @include responsive.hover {
+
+        &:hover:not(:disabled):not([readonly]) {
+
+            border-color: var(--input-border-error);
+
+        }
+
+    }
+
+
+    &:focus {
+
+        border-color: var(--input-border-error);
+
+    }
+
+
+    &:focus-visible {
+
+        outline-color: var(--input-border-error);
+
+    }
+
 }
 
+
 // ========================================
-// BROWSER AUTOFILL
+// INVALID + DISABLED STATE
 // ========================================
 
-&:-webkit-autofill,
-&:-webkit-autofill:hover,
-&:-webkit-autofill:focus,
-&:-webkit-autofill:active {
+.input.invalid:disabled,
+.input[aria-invalid="true"]:disabled {
 
-    -webkit-text-fill-color: var(--input-text);
+    border-color: var(--input-border-disabled);
 
-    -webkit-box-shadow:
-        0 0 0 1000px var(--input-background) inset;
+}
 
-    caret-color: var(--input-text);
+
+// ========================================
+// RESPONSIVE - SMALL MOBILE
+// ========================================
+
+@include responsive.down("sm") {
+
+    .input {
+
+        min-height: var(--input-height-mobile);
+
+        padding-inline: var(--space-sm);
+
+        font-size: max(16px,
+                var(--input-font-size-mobile));
+
+    }
+
+}
+
+
+// ========================================
+// RESPONSIVE - TOUCH DEVICES
+// ========================================
+
+@media (pointer: coarse) {
+
+    .input {
+
+        min-height: max(44px,
+                var(--input-height));
+
+        font-size: max(16px,
+                var(--input-font-size));
+
+    }
+
+
+    @include responsive.down("sm") {
+
+        .input {
+
+            min-height: max(44px,
+                    var(--input-height-mobile));
+
+            font-size: max(16px,
+                    var(--input-font-size-mobile));
+
+        }
+
+    }
+
+}
+
+
+// ========================================
+// ACCESSIBILITY - REDUCED MOTION
+// ========================================
+
+@include responsive.reduced-motion {
+
+    .input {
+
+        transition: none;
+
+    }
+
+}
+
+
+// ========================================
+// ACCESSIBILITY - HIGH CONTRAST
+// ========================================
+
+@media (forced-colors: active) {
+
+    .input {
+
+        color: CanvasText;
+
+        background-color: Canvas;
+
+        border-color: ButtonText;
+
+
+        &::placeholder {
+
+            color: GrayText;
+
+        }
+
+
+        &:focus-visible {
+
+            outline: 2px solid Highlight;
+
+            outline-offset: 2px;
+
+        }
+
+
+        &:disabled {
+
+            color: GrayText;
+
+            border-color: GrayText;
+
+        }
+
+
+        &:-webkit-autofill,
+        &:-webkit-autofill:hover,
+        &:-webkit-autofill:focus,
+        &:-webkit-autofill:active {
+
+            -webkit-text-fill-color: CanvasText;
+
+            -webkit-box-shadow: none;
+
+        }
+
+    }
+
+
+    .input.invalid,
+    .input[aria-invalid="true"] {
+
+        border: 2px dashed CanvasText;
+
+
+        &:focus-visible {
+
+            outline-color: Highlight;
+
+        }
+
+    }
+
+
+    .input.invalid:disabled,
+    .input[aria-invalid="true"]:disabled {
+
+        border-color: GrayText;
+
+    }
 
 }

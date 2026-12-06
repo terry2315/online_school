@@ -127,3 +127,47 @@
     }
 
 }
+
+
+// ========================================
+// FORM DEBUG
+// ========================================
+
+.form-debug {
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: var(--space-xs);
+
+    padding: var(--space-md);
+
+    font-size: var(--font-xs);
+
+    color: var(--text-primary);
+
+    background-color: var(--input-background);
+
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-sm);
+
+    overflow-wrap: anywhere;
+
+}
+
+
+// ========================================
+// RESPONSIVE - SMALL MOBILE
+// ========================================
+
+@include responsive.down("sm") {
+
+    .form-debug {
+
+        padding: var(--space-sm);
+
+    }
+
+}

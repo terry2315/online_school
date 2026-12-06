@@ -1,72 +1,152 @@
-import { useState, useId } from 'react';
+import { useId, useState } from 'react';
+
+import { useTranslation } from 'react-i18next';
+
+
+// ========================================
+// COMPONENTS
+// ========================================
 
 import FormField from '../formField/FormField';
+
 import Button from '../../atoms/button/Button';
 
-import styles from './PasswordField.module.scss';
+
+// ========================================
+// PASSWORD FIELD
+// ========================================
 
 const PasswordField = ({
 
     id,
+
     name = 'password',
-    label = 'Contraseña',
+
+    label,
+
     autoComplete = 'current-password',
+
     disabled = false,
+
     className = '',
+
     ...props
 
 }) => {
 
+    // ========================================
+    // INTERNATIONALIZATION
+    // ========================================
+
+    const { t } = useTranslation([
+        'common',
+        'auth'
+    ]);
+
+
+    // ========================================
+    // STATE
+    // ========================================
+
     const [isVisible, setIsVisible] = useState(false);
+
+
+    // ========================================
+    // ACCESSIBILITY
+    // ========================================
 
     const generatedId = useId();
 
-    const inputId = id ?? generatedId;
+    const inputId = id || generatedId;
 
-    const toggleVisibility = () => {
-        setIsVisible(previous => !previous);
+
+    // ========================================
+    // RESOLVED LABEL
+    // ========================================
+
+    const resolvedLabel =
+        label ?? t('auth:login.password');
+
+
+    // ========================================
+    // TOGGLE PASSWORD VISIBILITY
+    // ========================================
+
+    const handleToggleVisibility = () => {
+
+        setIsVisible(previousValue => !previousValue);
+
     };
 
-    const passwordClasses = [
-        styles.passwordField,
-        className
-    ].filter(Boolean).join(' ');
+
+    // ========================================
+    // RENDER
+    // ========================================
 
     return (
 
         <FormField
+
             {...props}
+
             id={inputId}
+
             name={name}
-            label={label}
+
+            label={resolvedLabel}
+
             type={isVisible ? 'text' : 'password'}
+
             autoComplete={autoComplete}
+
             disabled={disabled}
-            className={passwordClasses}
+
+            className={className}
+
             endAdornment={
 
                 <Button
+
                     type="button"
+
                     variant="ghost"
+
                     size="small"
+
                     disabled={disabled}
-                    onClick={toggleVisibility}
-                    aria-label="Mostrar contraseña"
+
+                    onClick={handleToggleVisibility}
+
+                    aria-label={
+                        t('auth:password.toggleVisibility')
+                    }
+
                     aria-pressed={isVisible}
+
                     aria-controls={inputId}
-                    className={styles.visibilityButton}
+
                 >
 
                     <span aria-hidden="true">
-                        {isVisible ? 'Ocultar' : 'Mostrar'}
+
+                        {
+                            isVisible
+
+                                ? t('common:actions.hide')
+
+                                : t('common:actions.show')
+                        }
+
                     </span>
 
                 </Button>
 
             }
+
         />
 
     );
+
 };
 
 export default PasswordField;

@@ -1,0 +1,50 @@
+{
+    "general": {
+        "required": "This field is required.",
+        "invalid": "The entered value is invalid."
+    },
+    "firstName": {
+        "required": "First name is required.",
+        "minLength": "First name must contain at least {{min}} characters.",
+        "maxLength": "First name cannot exceed {{max}} characters.",
+        "invalid": "Enter a valid first name."
+    },
+    "lastName": {
+        "required": "Last name is required.",
+        "minLength": "Last name must contain at least {{min}} characters.",
+        "maxLength": "Last name cannot exceed {{max}} characters.",
+        "invalid": "Enter a valid last name."
+    },
+    "email": {
+        "required": "Email address is required.",
+        "invalid": "Enter a valid email address.",
+        "maxLength": "Email address cannot exceed {{max}} characters."
+    },
+    "password": {
+        "required": "Password is required.",
+        "minLength": "Password must contain at least {{min}} characters.",
+        "maxLength": "Password cannot exceed {{max}} characters.",
+        "requiresLetter": "Password must contain at least one letter."
+    },
+    "confirmPassword": {
+        "required": "Please confirm your password.",
+        "mismatch": "Passwords do not match."
+    },
+    "birthDate": {
+        "required": "Date of birth is required.",
+        "invalidFormat": "Date must use the YYYY-MM-DD format.",
+        "invalid": "Enter a valid date of birth that is not in the future.",
+        "calculationError": "Unable to calculate age.",
+        "minAge": "You must be at least {{min}} years old.",
+        "maxAge": "Age cannot exceed {{max}} years."
+    },
+    "phone": {
+        "invalid": "Enter a valid phone number in international format."
+    },
+    "country": {
+        "invalid": "Select a valid country."
+    },
+    "acceptedTerms": {
+        "required": "You must accept the terms and conditions."
+    }
+}

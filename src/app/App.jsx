@@ -1,39 +1,93 @@
-import { useState } from 'react';
-
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useTranslation } from 'react-i18next';
+// ========================================
+// SCHEMAS
+// ========================================
+import { registerSchema } from '../features/auth/schemas/register.schema';
+// ========================================
+// CONSTANTS
+// ========================================
+import { AUTH_VALIDATION } from '../features/auth/constants/auth.constants';
+import { LANGUAGE_OPTIONS, DEFAULT_LANGUAGE } from '../i18n/constants/languages.constants';
+// ========================================
+// CUSTOM HOOKS
+// ========================================
+import { useCountries } from '../features/countries/hooks/useContries';
+// ========================================
+// MOLECULES
+// ========================================
 import FormField from
     '../components/molecules/formField/FormField';
 
 import PasswordField from
     '../components/molecules/passwordField/PasswordField';
 
-import CheckboxField from
-    '../components/molecules/checkboxField/CheckboxField';
-
 import SelectField from
     '../components/molecules/selectField/SelectField';
 
-import TextareaField from
-    '../components/molecules/textareaField/TextareaField';
+import CheckboxField from
+    '../components/molecules/checkboxField/CheckboxField';
+
+import { useValidationTranslation } from '../hooks/useValidationTranslation';
+
+
+// ========================================
+// ATOMS
+// ========================================
 
 import Button from
     '../components/atoms/button/Button';
+
+
+// ========================================
+// STYLES
+// ========================================
 
 import './App.scss';
 
 
 // ========================================
-// TEST DATA
+// DEFAULT VALUES
 // ========================================
 
-const countries = [
+const defaultValues = {
 
-    { value: 'US', label: 'Estados Unidos' },
-    { value: 'VE', label: 'Venezuela' },
-    { value: 'CO', label: 'Colombia' },
-    { value: 'AR', label: 'Argentina' },
-    { value: 'ES', label: 'España' }
+    first_name: '',
+    last_name: '',
+    email: '',
+    birthDate: '',
+    password: '',
+    confirmPassword: '',
+    phone: '',
+    country: '',
+    acceptedTerms: false
 
-];
+};
+
+
+// ========================================
+// VALIDATION INTERPOLATION
+// ========================================
+
+const nameLimits = {
+    min: AUTH_VALIDATION.NAME_MIN_LENGTH,
+    max: AUTH_VALIDATION.NAME_MAX_LENGTH
+};
+
+const passwordLimits = {
+    min: AUTH_VALIDATION.PASSWORD_MIN_LENGTH,
+    max: AUTH_VALIDATION.PASSWORD_MAX_LENGTH
+};
+
+const ageLimits = {
+    min: AUTH_VALIDATION.MIN_AGE,
+    max: AUTH_VALIDATION.MAX_AGE
+};
+
+const emailLimits = {
+    max: AUTH_VALIDATION.EMAIL_MAX_LENGTH
+};
 
 
 // ========================================
@@ -42,81 +96,90 @@ const countries = [
 
 const App = () => {
 
-    const [formData, setFormData] = useState({
+    // ========================================
+    // INTERNATIONALIZATION
+    // ========================================
 
-        email: '',
-        password: '',
-        country: '',
-        biography: '',
-        acceptedTerms: false
+    const { t, i18n } = useTranslation([
+        'auth',
+        'common'
+    ]);
+
+    const { translateError } = useValidationTranslation();
+
+    const currentLanguage =
+        i18n.resolvedLanguage || DEFAULT_LANGUAGE;
+
+
+    // ========================================
+    // COUNTRY OPTIONS
+    // ========================================
+
+    const countryOptions = useCountries(currentLanguage);
+
+
+    // ========================================
+    // REACT HOOK FORM
+    // ========================================
+
+    const {
+
+        register,
+        handleSubmit,
+        reset,
+        trigger,
+        getFieldState,
+
+        formState: {
+
+            errors,
+            isSubmitting,
+            isDirty,
+            isValid
+
+        }
+
+    } = useForm({
+
+        resolver: zodResolver(registerSchema),
+
+        mode: 'onTouched',
+
+        defaultValues
 
     });
 
-    const [submitted, setSubmitted] = useState(false);
-
 
     // ========================================
-    // CHANGE HANDLER
+    // LANGUAGE CHANGE
     // ========================================
 
-    const handleChange = (event) => {
+    const handleLanguageChange = (event) => {
 
-        const {
-            name,
-            value,
-            type,
-            checked
-        } = event.target;
+        const language = event.target.value;
 
-        setFormData(previous => ({
-
-            ...previous,
-
-            [name]: type === 'checkbox'
-                ? checked
-                : value
-
-        }));
+        void i18n.changeLanguage(language);
 
     };
 
 
     // ========================================
-    // TEST VALIDATIONS
+    // PASSWORD CONFIRMATION VALIDATION
     // ========================================
 
-    const isEmailValid =
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
-            formData.email
-        );
+    const handlePasswordChange = () => {
 
+        const confirmation =
+            getFieldState('confirmPassword');
 
-    const validationErrors = {
+        if (
+            confirmation.isTouched ||
+            confirmation.invalid
+        ) {
 
-        email:
-            !isEmailValid
-                ? 'Introduce un correo electrónico válido.'
-                : '',
+            void trigger('confirmPassword');
 
-        password:
-            !formData.password
-                ? 'La contraseña es obligatoria.'
-                : '',
-
-        country:
-            !formData.country
-                ? 'Debes seleccionar un país.'
-                : '',
-
-        biography:
-            formData.biography.trim().length < 20
-                ? 'Introduce al menos 20 caracteres.'
-                : '',
-
-        acceptedTerms:
-            !formData.acceptedTerms
-                ? 'Debes aceptar los términos y condiciones.'
-                : ''
+        }
 
     };
 
@@ -125,20 +188,22 @@ const App = () => {
     // SUBMIT
     // ========================================
 
-    const handleSubmit = (event) => {
+    const onSubmit = async () => {
 
-        event.preventDefault();
+        // Simulated HTTP request
 
-        setSubmitted(true);
+        await new Promise(resolve => {
 
-        const hasErrors = Object.values(
-            validationErrors
-        ).some(Boolean);
+            setTimeout(resolve, 2500);
 
-        if (hasErrors) return;
+        });
+
+
+        // Avoid logging personal information
+        // and credentials.
 
         console.log(
-            'Prueba general de integración exitosa.'
+            t('auth:register.success')
         );
 
     };
@@ -154,101 +219,288 @@ const App = () => {
 
             <form
                 className="form-test"
-                onSubmit={handleSubmit}
+                onSubmit={handleSubmit(onSubmit)}
                 noValidate
             >
 
-                <h2>Prueba general de integración</h2>
-
-
-                <FormField
-                    name="email"
-                    label="Correo electrónico"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    error={
-                        submitted
-                            ? validationErrors.email
-                            : ''
-                    }
-                    autoComplete="email"
-                    placeholder="correo@ejemplo.com"
-                    required
-                />
-
-
-                <PasswordField
-                    name="password"
-                    label="Contraseña"
-                    value={formData.password}
-                    onChange={handleChange}
-                    error={
-                        submitted
-                            ? validationErrors.password
-                            : ''
-                    }
-                    autoComplete="new-password"
-                    required
-                />
-
+                {/* LANGUAGE SELECTOR */}
 
                 <SelectField
-                    name="country"
-                    label="País de residencia"
-                    options={countries}
-                    placeholder="Selecciona tu país"
-                    value={formData.country}
-                    onChange={handleChange}
-                    error={
-                        submitted
-                            ? validationErrors.country
-                            : ''
+                    label={t('common:language.label')}
+                    name="languagePreference"
+                    options={LANGUAGE_OPTIONS}
+                    value={currentLanguage}
+                    autoComplete="off"
+                    onChange={handleLanguageChange}
+                />
+
+
+                {/* FORM TITLE */}
+
+                <h2>
+                    {t('auth:register.title')}
+                </h2>
+
+
+                {/* PERSONAL INFORMATION */}
+
+                <div className="form-row">
+
+                    <FormField
+                        label={t('auth:register.firstName')}
+
+                        placeholder={t('auth:register.firstNamePlaceholder')}
+
+                        autoComplete="given-name"
+
+                        error={translateError(errors.first_name, nameLimits)}
+
+                        {...register('first_name')}
+
+                        required
+                    />
+
+
+                    <FormField
+                        label={t('auth:register.lastName')}
+
+                        placeholder={
+                            t('auth:register.lastNamePlaceholder')
+                        }
+
+                        autoComplete="family-name"
+
+                        error={translateError(errors.last_name, nameLimits)}
+
+                        {...register('last_name')}
+
+                        required
+                    />
+
+                </div>
+
+
+                {/* EMAIL */}
+
+                <FormField
+                    label={t('auth:register.email')}
+
+                    type="email"
+
+                    placeholder={
+                        t('auth:register.emailPlaceholder')
                     }
+
+                    autoComplete="email"
+
+                    error={translateError(errors.email, emailLimits)}
+
+                    {...register('email')}
+
                     required
                 />
 
 
-                <TextareaField
-                    name="biography"
-                    label="Biografía"
-                    value={formData.biography}
-                    onChange={handleChange}
-                    error={
-                        submitted
-                            ? validationErrors.biography
-                            : ''
+                {/* BIRTH DATE */}
+
+                <FormField
+                    label={t('auth:register.birthDate')}
+
+                    type="date"
+
+                    autoComplete="off"
+
+                    max={
+                        new Date()
+                            .toISOString()
+                            .slice(0, 10)
                     }
-                    helperText="Cuéntanos un poco sobre ti."
-                    placeholder="Escribe tu biografía..."
-                    rows={4}
-                    maxLength={300}
-                    showCounter
+
+                    helperText={
+                        t('auth:register.birthDateHelper', ageLimits)
+                    }
+
+                    error={translateError(errors.birthDate, ageLimits)}
+
+                    {...register('birthDate')}
+
                     required
                 />
 
+
+                {/* PASSWORD */}
+
+                <PasswordField
+                    label={t('auth:register.password')}
+
+                    placeholder={
+                        t('auth:register.passwordPlaceholder')
+                    }
+
+                    autoComplete="new-password"
+
+                    helperText={
+                        t('auth:register.passwordHelper', passwordLimits)
+                    }
+
+                    error={translateError(errors.password, passwordLimits)}
+
+                    {...register('password', {
+
+                        onChange: handlePasswordChange
+
+                    })}
+
+                    required
+                />
+
+
+                {/* CONFIRM PASSWORD */}
+
+                <PasswordField
+                    label={
+                        t('auth:register.confirmPassword')
+                    }
+
+                    placeholder={
+                        t('auth:register.confirmPasswordPlaceholder')
+                    }
+
+                    autoComplete="new-password"
+
+                    error={translateError(errors.confirmPassword)}
+
+                    {...register('confirmPassword')}
+
+                    required
+                />
+
+
+                {/* OPTIONAL INFORMATION */}
+
+                <div className="form-row">
+
+                    {/* COUNTRY */}
+
+                    <SelectField
+                        label={t('auth:register.country')}
+
+                        placeholder={
+                            t('auth:register.countryPlaceholder')
+                        }
+
+                        options={countryOptions}
+
+                        autoComplete="country"
+
+                        error={translateError(errors.country)}
+
+                        {...register('country')}
+                    />
+
+
+                    {/* PHONE */}
+
+                    <FormField
+                        label={t('auth:register.phone')}
+
+                        type="tel"
+
+                        autoComplete="tel"
+
+                        placeholder="+12025550123"
+
+                        helperText={
+                            t('auth:register.phoneHelper')
+                        }
+
+                        error={translateError(errors.phone)}
+
+                        {...register('phone')}
+                    />
+
+                </div>
+
+
+                {/* TERMS AND CONDITIONS */}
 
                 <CheckboxField
-                    name="acceptedTerms"
-                    label="Acepto los términos y condiciones" 
-                    checked={formData.acceptedTerms}
-                    onChange={handleChange}
-                    error={
-                        submitted
-                            ? validationErrors.acceptedTerms
-                            : ''
+                    label={
+                        t('auth:register.acceptedTerms')
                     }
+
+                    error={translateError(errors.acceptedTerms)}
+
+                    {...register('acceptedTerms')}
+
                     required
                 />
 
+
+                {/* SUBMIT BUTTON */}
 
                 <Button
                     type="submit"
                     size="large"
+                    isLoading={isSubmitting}
                     fullWidth
                 >
-                    Crear cuenta
+
+                    {t('auth:register.submit')}
+
                 </Button>
+
+
+                {/* RESET BUTTON */}
+
+                <Button
+                    type="button"
+                    variant="secondary"
+                    onClick={() => reset()}
+                    disabled={isSubmitting}
+                    fullWidth
+                >
+
+                    {t('auth:register.reset')}
+
+                </Button>
+
+
+                {/* DEBUG INFORMATION */}
+
+                <div className="form-debug">
+
+                    <p>
+                        {t('common:debug.isDirty')}:
+                        {' '}
+                        {
+                            isDirty
+                                ? t('common:boolean.yes')
+                                : t('common:boolean.no')
+                        }
+                    </p>
+
+                    <p>
+                        {t('common:debug.isValid')}:
+                        {' '}
+                        {
+                            isValid
+                                ? t('common:boolean.yes')
+                                : t('common:boolean.no')
+                        }
+                    </p>
+
+                    <p>
+                        {t('common:debug.isSubmitting')}:
+                        {' '}
+                        {
+                            isSubmitting
+                                ? t('common:boolean.yes')
+                                : t('common:boolean.no')
+                        }
+                    </p>
+
+                </div>
 
             </form>
 

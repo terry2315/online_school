@@ -1,0 +1,38 @@
+{
+    "actions": {
+        "save": "Guardar",
+        "cancel": "Cancelar",
+        "continue": "Continuar",
+        "back": "Volver",
+        "search": "Buscar",
+        "clear": "Limpiar",
+        "close": "Cerrar",
+        "show": "Mostrar",
+        "hide": "Ocultar"
+    },
+    "language": {
+        "label": "Idioma",
+        "select": "Selecciona un idioma"
+    },
+    "status": {
+        "loading": "Cargando...",
+        "processing": "Procesando...",
+        "success": "Operación exitosa",
+        "error": "Ha ocurrido un error"
+    },
+    "form": {
+        "required": "Campo obligatorio",
+        "optional": "Opcional",
+        "selectOption": "Selecciona una opción",
+        "noResults": "No se encontraron resultados"
+    },
+    "boolean": {
+        "yes": "Sí",
+        "no": "No"
+    },
+    "debug": {
+        "isDirty": "Formulario modificado",
+        "isValid": "Formulario válido",
+        "isSubmitting": "Procesando"
+    }
+}

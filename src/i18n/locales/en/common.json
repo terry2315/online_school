@@ -1,0 +1,38 @@
+{
+    "actions": {
+        "save": "Save",
+        "cancel": "Cancel",
+        "continue": "Continue",
+        "back": "Go back",
+        "search": "Search",
+        "clear": "Clear",
+        "close": "Close",
+        "show": "Show",
+        "hide": "Hide"
+    },
+    "language": {
+        "label": "Language",
+        "select": "Select a language"
+    },
+    "status": {
+        "loading": "Loading...",
+        "processing": "Processing...",
+        "success": "Operation successful",
+        "error": "An error has occurred"
+    },
+    "form": {
+        "required": "Required field",
+        "optional": "Optional",
+        "selectOption": "Select an option",
+        "noResults": "No results found"
+    },
+    "boolean": {
+        "yes": "Yes",
+        "no": "No"
+    },
+    "debug": {
+        "isDirty": "Form modified",
+        "isValid": "Form valid",
+        "isSubmitting": "Processing"
+    }
+}

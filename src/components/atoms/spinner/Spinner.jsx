@@ -1,9 +1,8 @@
 import styles from './Spinner.module.scss';
 
-export const Spinner = ({
+const Spinner = ({
 
-    size = 'mediun',
-    variant = 'primary',
+    size = 'medium',
     label = 'Cargando...',
     decorative = false,
     className = '',
@@ -11,26 +10,26 @@ export const Spinner = ({
 
 }) => {
 
-    const spinnerClass = [
+    const spinnerClasses = [
+
         styles.spinner,
-        styles[size] ?? styles.medium,
-        styles[variant] ?? styles.primary,
+        styles[size],
         className
-    ].filter(Boolean).join(' ')
+
+    ].filter(Boolean).join(' ');
 
     return (
+
         <span
             {...props}
-            className={spinnerClass}
-            role={decorative ? true : undefined}
-        >
-            {
-                !decorative && (
-                    <span className={styles.srOnly}>
-                        {label}
-                    </span>
-                )
-            }
-        </span>
-    )
-}
+            className={spinnerClasses}
+            role={decorative ? undefined : 'status'}
+            aria-label={decorative ? undefined : label}
+            aria-hidden={decorative ? true : undefined}
+        />
+
+    );
+
+};
+
+export default Spinner;
